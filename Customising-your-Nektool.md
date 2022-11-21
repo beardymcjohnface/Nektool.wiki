@@ -55,8 +55,8 @@ That's it! The new options will be available within the Snakemake `config` dicti
  @click.option('--input', '_input', help='Input file/directory', type=str, required=True)
 +@click.option('--search', type=click.Choice(['fast', 'slow'], case_sensitive=False), default='fast', help='Search setting', show_default=True)
  @common_options
--def run(_input, paramsfile, configfile, threads, use_conda, conda_frontend, conda_prefix, nextflow_args, **kwargs):
-+def run(_input, temp, search, paramsfile, configfile, threads, use_conda, conda_frontend, conda_prefix, nextflow_args, **kwargs):
+-def run(_input, **kwargs):
++def run(_input, temp, search, **kwargs):
      """Run My Nektool"""
      # Config to add or update in configfile
      merge_config = {
@@ -68,14 +68,8 @@ That's it! The new options will be available within the Snakemake `config` dicti
      # run!
      run_nextflow(
          nextfile_path=nek_base(os.path.join('workflow', 'workflow.nf')),
-         paramsfile=paramsfile,
-         configfile=configfile,
          merge_config=merge_config,
-         threads=threads,
-         use_conda=use_conda,
-         conda_frontend=conda_frontend,
-         conda_prefix=conda_prefix,
-         next_extra=nextflow_args,
+         **kwargs
      )
 ```
 
@@ -94,8 +88,8 @@ We will only keep the common options for running NextFlow.
 -@click.option('--input', '_input', help='Input file/directory', type=str, required=True)
 -@click.option('--search', type=click.Choice(['fast', 'slow'], case_sensitive=False), default='fast', help='Search setting', show_default=True)
  @common_options
--def run(_input, temp, search, paramsfile, configfile, threads, use_conda, conda_frontend, conda_prefix, nextflow_args, **kwargs):
-+def install(threads, use_conda, conda_frontend, conda_prefix, nextflow_args, **kwargs):
+-def run(_input, temp, search, **kwargs):
++def install(**kwargs):
 -    """Run My Nektool"""
 +    """Install databases"""
      # Config to add or update in configfile
@@ -109,14 +103,8 @@ We will only keep the common options for running NextFlow.
      run_nextflow(
 -        nextfile_path=nek_base(os.path.join('workflow', 'workflow.nf')),
 +        nextfile_path=nek_base(os.path.join('workflow', 'install.nf')),
--        paramsfile=paramsfile,
--        configfile=configfile,
 -        merge_config=merge_config,
-         threads=threads,
-         use_conda=use_conda,
-         conda_frontend=conda_frontend,
-         conda_prefix=conda_prefix,
-         next_extra=nextflow_args,
+         **kwargs
      )
 ```
 Lastly, add this function name to click's list of commands.
